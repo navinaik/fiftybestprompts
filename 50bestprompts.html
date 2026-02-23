@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>50 Best AI Prompts for Developers — AI with Navin</title>
+<meta name="description" content="50 hand-crafted AI prompts for building web apps, databases, APIs and cloud infrastructure. Free from @aiwith.navin"/>
+<meta property="og:title" content="50 Best AI Prompts for Developers — navin.ai"/>
+<meta property="og:description" content="Web Apps, Databases, APIs, Cloud & DevOps. 100% free."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>🤖</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/></noscript>
+<style>
+:root {
+  --bg:       #060608;
+  --surface:  #0e0e12;
+  --card:     #12121a;
+  --border:   #1c1c28;
+  --border2:  #252535;
+  --text:     #eeeef5;
+  --muted:    #5a5a7a;
+  --dim:      #3a3a55;
+
+  --cat1:     #7c3aed;
+  --cat1l:    #a78bfa;
+  --cat1bg:   rgba(124,58,237,0.08);
+
+  --cat2:     #0d9488;
+  --cat2l:    #5eead4;
+  --cat2bg:   rgba(13,148,136,0.08);
+
+  --cat3:     #2563eb;
+  --cat3l:    #93c5fd;
+  --cat3bg:   rgba(37,99,235,0.08);
+
+  --cat4:     #ea580c;
+  --cat4l:    #fdba74;
+  --cat4bg:   rgba(234,88,12,0.08);
+
+  --gold:     #f59e0b;
+  --goldl:    #fde68a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ─── BACKGROUND ORBS ─── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+.orb1 { width: 500px; height: 500px; background: rgba(124,58,237,0.12); top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: rgba(234,88,12,0.08); bottom: 10%; right: -80px; animation-delay: -4s; }
+.orb3 { width: 300px; height: 300px; background: rgba(13,148,136,0.08); top: 40%; left: 30%; animation-delay: -8s; }
+@keyframes orbFloat {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,40px) scale(1.1); }
+}
+
+/* ─── LAYOUT ─── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(6,6,8,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--cat1l); }
+.nav-badge {
+  background: var(--cat1bg);
+  border: 1px solid var(--cat1);
+  color: var(--cat1l);
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  padding: 6px 14px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border2);
+  color: var(--muted); cursor: pointer;
+  background: transparent; transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--text); border-color: var(--dim);
+  background: var(--surface);
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 12px; font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cat1l); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--cat1l), var(--cat2l));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 18px; color: var(--muted); line-height: 1.6;
+  max-width: 560px; margin: 0 auto 36px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* Stats row */
+.stats {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.stat-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 13px; font-weight: 600;
+}
+.stat-pill .num { color: var(--cat1l); font-size: 15px; font-family: 'JetBrains Mono', monospace; }
+
+/* ─── SEARCH ─── */
+.search-wrap {
+  max-width: 540px; margin: 0 auto 16px;
+  position: relative;
+  animation: fadeUp 0.6s 0.35s ease both;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 14px 48px 14px 48px;
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-wrap input::placeholder { color: var(--muted); }
+.search-wrap input:focus { border-color: var(--cat1); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+.search-count { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+/* ─── FILTER TABS ─── */
+.filter-tabs {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.tab-btn {
+  padding: 8px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  border: 1px solid var(--border2);
+  color: var(--muted); cursor: pointer;
+  background: transparent; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--dim); }
+.tab-btn.active { color: var(--text); }
+.tab-btn[data-cat="all"].active { border-color: var(--dim); background: var(--surface); }
+.tab-btn[data-cat="1"].active { border-color: var(--cat1); background: var(--cat1bg); color: var(--cat1l); }
+.tab-btn[data-cat="2"].active { border-color: var(--cat2); background: var(--cat2bg); color: var(--cat2l); }
+.tab-btn[data-cat="3"].active { border-color: var(--cat3); background: var(--cat3bg); color: var(--cat3l); }
+.tab-btn[data-cat="4"].active { border-color: var(--cat4); background: var(--cat4bg); color: var(--cat4l); }
+.tab-count {
+  font-size: 10px; font-family: 'JetBrains Mono', monospace;
+  background: var(--border2); padding: 1px 6px; border-radius: 4px;
+}
+
+/* ─── SECTION HEADERS ─── */
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.section-info h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 24px; font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.section-info p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.section-tag {
+  margin-left: auto; font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted); background: var(--surface);
+  border: 1px solid var(--border2);
+  padding: 4px 10px; border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ─── PROMPT GRID ─── */
+.prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+/* ─── PROMPT CARD ─── */
+.prompt-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.5s ease both;
+}
+.prompt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.card-header {
+  padding: 16px 20px 12px;
+  display: flex; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px;
+  flex-shrink: 0; margin-top: 2px;
+}
+.card-meta { flex: 1; min-width: 0; }
+.card-title {
+  font-size: 15px; font-weight: 700;
+  color: var(--text); margin-bottom: 3px;
+  line-height: 1.3;
+}
+.card-usecase {
+  font-size: 12px; color: var(--muted); line-height: 1.4;
+}
+.copy-btn {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--dim); }
+.copy-btn.copied { color: #4ade80; border-color: #16a34a; background: rgba(22,163,74,0.1); }
+
+.card-prompt {
+  padding: 14px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; line-height: 1.7;
+  color: #c4c4e8;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.card-prompt .bracket { color: var(--cat1l); font-style: italic; }
+
+.card-tip {
+  padding: 10px 20px;
+  font-size: 11px; line-height: 1.5;
+  color: var(--goldl);
+  background: rgba(245,158,11,0.04);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.card-tip .tip-icon { flex-shrink: 0; margin-top: 1px; }
+
+/* Category color themes */
+.cat-1 .card-header { border-left: 3px solid var(--cat1); }
+.cat-1 .card-num { background: var(--cat1bg); color: var(--cat1l); }
+.cat-1 .prompt-card:hover { border-color: var(--cat1); box-shadow: 0 12px 40px rgba(124,58,237,0.15); }
+
+.cat-2 .card-header { border-left: 3px solid var(--cat2); }
+.cat-2 .card-num { background: var(--cat2bg); color: var(--cat2l); }
+.cat-2 .prompt-card:hover { border-color: var(--cat2); box-shadow: 0 12px 40px rgba(13,148,136,0.15); }
+
+.cat-3 .card-header { border-left: 3px solid var(--cat3); }
+.cat-3 .card-num { background: var(--cat3bg); color: var(--cat3l); }
+.cat-3 .prompt-card:hover { border-color: var(--cat3); box-shadow: 0 12px 40px rgba(37,99,235,0.15); }
+
+.cat-4 .card-header { border-left: 3px solid var(--cat4); }
+.cat-4 .card-num { background: var(--cat4bg); color: var(--cat4l); }
+.cat-4 .prompt-card:hover { border-color: var(--cat4); box-shadow: 0 12px 40px rgba(234,88,12,0.15); }
+
+/* ─── NO RESULTS ─── */
+.no-results {
+  text-align: center; padding: 60px 20px;
+  color: var(--muted); display: none;
+}
+.no-results.show { display: block; }
+
+/* ─── FOOTER CTA ─── */
+.footer-cta {
+  border-top: 1px solid var(--border);
+  padding: 60px 0;
+  text-align: center;
+}
+.footer-cta h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 36px; margin-bottom: 12px;
+}
+.footer-cta p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+.cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cat1);
+  color: white; font-weight: 700;
+  padding: 14px 28px; border-radius: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px; text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #6d28d9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text); font-weight: 600;
+  padding: 14px 28px; border-radius: 12px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px; text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--dim); background: var(--surface); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 12px; color: var(--muted);
+}
+.footer-bottom a { color: var(--cat1l); text-decoration: none; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── HIGHLIGHT ─── */
+.highlight { background: rgba(253,230,138,0.15); border-radius: 2px; color: var(--goldl); }
+
+/* ─── SCROLL TO TOP ─── */
+#scrollTop {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 40px; height: 40px;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 10px; cursor: pointer; z-index: 99;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 16px;
+  opacity: 0; transition: all 0.3s; pointer-events: none;
+}
+#scrollTop.show { opacity: 1; pointer-events: all; }
+#scrollTop:hover { color: var(--text); border-color: var(--dim); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .prompt-grid { grid-template-columns: 1fr; }
+  .hero { padding: 48px 0 40px; }
+  .nav-links { display: none; }
+  .section-tag { display: none; }
+}
+</style>
+</head>
+<body style="background-color:#060608;color:#eeeef5;min-height:100vh;">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="https://navin.ai" class="nav-logo">🤖 <span>navin.ai</span></a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="nav-badge">50 Free Prompts</div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Free for developers — share freely
+    </div>
+    <h1>50 Best AI Prompts<br/>for <em>Building Apps</em></h1>
+    <p class="hero-sub">Hand-crafted prompts for web apps, databases, APIs and cloud. Works with Claude, ChatGPT, Gemini and all major AI tools.</p>
+
+    <div class="stats">
+      <div class="stat-pill"><span class="num">50</span> Prompts</div>
+      <div class="stat-pill"><span class="num">4</span> Categories</div>
+      <div class="stat-pill"><span class="num">5</span> AI Tools</div>
+      <div class="stat-pill"><span class="num">100%</span> Free</div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search prompts... e.g. authentication, Docker, PostgreSQL" autocomplete="off"/>
+      <span class="search-count" id="searchCount">50 / 50</span>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-cat="all" onclick="filterCat('all')">⚡ All <span class="tab-count">50</span></button>
+      <button class="tab-btn" data-cat="1" onclick="filterCat('1')">🌐 Web Apps <span class="tab-count">14</span></button>
+      <button class="tab-btn" data-cat="2" onclick="filterCat('2')">🗄️ Databases <span class="tab-count">12</span></button>
+      <button class="tab-btn" data-cat="3" onclick="filterCat('3')">⚙️ APIs <span class="tab-count">12</span></button>
+      <button class="tab-btn" data-cat="4" onclick="filterCat('4')">☁️ Cloud & DevOps <span class="tab-count">12</span></button>
+    </div>
+  </div>
+
+  <!-- PROMPTS RENDERED BY JS -->
+  <div id="promptsContainer"></div>
+  <div class="no-results" id="noResults">😔 No prompts found. Try a different search term.</div>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <h2>Found this useful?</h2>
+    <p>Follow <strong>@aiwith.navin</strong> for daily AI tips, tutorials and free resources for developers.</p>
+    <div class="cta-buttons">
+      <a href="https://instagram.com/aiwith.navin" target="_blank" class="btn-primary">📸 Follow on Instagram</a>
+      <a href="https://navin.ai" target="_blank" class="btn-secondary">🌐 Visit navin.ai</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bottom">
+  <div class="container">
+    Made with ❤️ by <a href="https://instagram.com/aiwith.navin" target="_blank">@aiwith.navin</a> &nbsp;·&nbsp;
+    <a href="https://navin.ai" target="_blank">navin.ai</a> &nbsp;·&nbsp;
+    Free to share — no copyright
+  </div>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const DATA = {
+  categories: [
+    {
+      id: 1, title: "Building Web Apps", subtitle: "Next.js, Django, React",
+      icon: "🌐", color: "cat-1", accent: "#7c3aed", light: "#a78bfa",
+      prompts: [
+        { id:1, title:"Full Stack App Planner", use_case:"Plan your entire app before writing a single line of code", prompt:"I want to build a [describe your app, e.g. job portal / e-commerce store / SaaS dashboard]. Plan the complete full stack architecture using Next.js 14 (App Router) for frontend and Django REST Framework for backend. Include: folder structure, key components, API endpoints needed, database models, authentication flow, and a step-by-step build order. Keep it MVP-focused.", tip:"Always plan before coding — this saves 10x more time than fixing a bad architecture later" },
+        { id:2, title:"Next.js Page Builder", use_case:"Build any Next.js page with best practices", prompt:"Build a Next.js 14 App Router page for [describe page, e.g. a product listing page with filters and pagination]. Use: TypeScript, Tailwind CSS, server components where possible, client components only when needed, proper loading and error states, and SEO metadata. Add comments explaining every decision.", tip:"Always specify App Router vs Pages Router — they work completely differently" },
+        { id:3, title:"Django Model Designer", use_case:"Design production-ready Django models", prompt:"Design Django models for [describe your feature, e.g. a multi-vendor marketplace]. Include: all fields with correct data types, relationships (ForeignKey, ManyToMany, OneToOne), Meta class with ordering and indexes, __str__ methods, custom managers if needed, and migrations command. Follow Django best practices for 2026.", tip:"Add db_index=True on fields you will filter or search by frequently" },
+        { id:4, title:"React Component Architect", use_case:"Build reusable, production-grade React components", prompt:"Create a reusable React component for [describe component, e.g. a data table with sorting, filtering and pagination]. Requirements: TypeScript with proper interfaces, props validation, loading/empty/error states, mobile responsive, accessible (ARIA labels), and a usage example showing how to use it with real data.", tip:"Build components to be dumb — pass data via props, handle logic in parent or hooks" },
+        { id:5, title:"Authentication System Builder", use_case:"Build complete auth from scratch", prompt:"Build a complete authentication system for a Next.js + Django app. Include: JWT-based login and register, refresh token rotation, protected routes in Next.js middleware, Django custom user model, password reset via email, social login setup (Google), and security best practices. Show both frontend and backend code.", tip:"Never store tokens in localStorage — use httpOnly cookies for security" },
+        { id:6, title:"Django Admin Customizer", use_case:"Make Django admin powerful and usable", prompt:"Customize the Django admin for [your model, e.g. Order model in an e-commerce app]. Add: list_display with all important fields, list_filter for key categories, search_fields, date_hierarchy, custom actions (e.g. mark as shipped), inline models for related data, readonly_fields, and a custom dashboard widget showing key stats.", tip:"A well-configured Django admin can replace the need to build a custom CMS" },
+        { id:7, title:"Form Validation System", use_case:"Build bulletproof forms with validation", prompt:"Build a [describe form, e.g. multi-step user registration form] in React using React Hook Form and Zod for validation. Include: field-level validation with clear error messages, async validation (e.g. check if email exists), loading state on submit, success/error toast notifications, and mobile-friendly styling with Tailwind CSS.", tip:"Use Zod schemas — they work for both frontend validation and API input parsing" },
+        { id:8, title:"State Management Advisor", use_case:"Choose and implement the right state management", prompt:"My Next.js app needs to manage [describe state, e.g. shopping cart, user session, real-time notifications]. Recommend the best state management approach (useState, Context, Zustand, Redux, React Query, or combination). Implement the solution with TypeScript, show the store structure, and explain why you chose this approach over alternatives.", tip:"Use React Query for server state and Zustand for client state — do not mix them up" },
+        { id:9, title:"Real-time Feature Builder", use_case:"Add real-time functionality to your app", prompt:"Add real-time [feature, e.g. chat / live notifications / collaborative editing] to my Next.js + Django app. Compare WebSockets vs Server-Sent Events vs Polling for my use case. Implement the best solution using Django Channels on the backend and the appropriate client library. Include connection handling, reconnection logic, and error states.", tip:"SSE is simpler than WebSockets for one-way real-time data like notifications" },
+        { id:10, title:"Performance Optimizer", use_case:"Make your web app blazing fast", prompt:"My Next.js app has performance issues. Current Lighthouse score: [your score]. Analyze these common bottlenecks and fix each: large bundle size, unoptimized images, no caching strategy, blocking render, slow API calls, and unnecessary re-renders. Give me specific code fixes for each issue, not just suggestions.", tip:"Run Lighthouse in incognito mode — browser extensions inflate your real score" },
+        { id:11, title:"Django Signals Expert", use_case:"Automate actions when model events happen", prompt:"Set up Django signals for [describe scenario, e.g. send welcome email when user registers, update inventory when order is placed]. Include: correct signal types (post_save, pre_delete, etc.), receiver functions, connecting signals properly, avoiding duplicate signal firing, and how to test signals. Explain when to use signals vs overriding save().", tip:"Keep signal handlers simple — move complex logic to separate service functions" },
+        { id:12, title:"Error Handling System", use_case:"Handle errors gracefully across your entire app", prompt:"Build a comprehensive error handling system for a Next.js + Django app. Include: global error boundary in React, custom error pages (404, 500), Django exception handlers for API errors, consistent error response format, client-side error logging, and user-friendly error messages. Show the complete implementation for both frontend and backend.", tip:"Every API error should return the same JSON structure — never let raw Django errors reach the client" },
+        { id:13, title:"Multi-tenancy Architect", use_case:"Build apps that serve multiple organizations", prompt:"Design a multi-tenant architecture for my Django + Next.js SaaS app where each organization has isolated data. Compare the three approaches: shared schema, schema per tenant, database per tenant. Implement the best approach for my scale ([expected number of tenants]), including middleware, data isolation, and tenant-aware queries.", tip:"Shared schema with tenant_id is best for under 1000 tenants — simpler and cheaper" },
+        { id:14, title:"Testing Suite Generator", use_case:"Write tests that actually catch bugs", prompt:"Write a complete test suite for [describe feature, e.g. user authentication API]. Include: Django unit tests for models and views, API endpoint tests with DRF test client, React component tests with Jest and React Testing Library, and end-to-end test scenarios. Cover happy path, edge cases, and error cases. Aim for 80%+ coverage.", tip:"Write tests for the behavior you expect, not for the implementation details" }
+      ]
+    },
+    {
+      id: 2, title: "Database Design", subtitle: "PostgreSQL, MySQL, MongoDB",
+      icon: "🗄️", color: "cat-2", accent: "#0d9488", light: "#5eead4",
+      prompts: [
+        { id:15, title:"Schema Designer", use_case:"Design a normalized, scalable database schema", prompt:"Design a PostgreSQL database schema for [describe app, e.g. a food delivery platform]. Include: all tables with columns and data types, primary and foreign keys, indexes for performance, constraints for data integrity, and an ER diagram description. Explain every design decision, especially where you chose denormalization for performance.", tip:"Always add created_at and updated_at timestamp columns to every table" },
+        { id:16, title:"Query Optimizer", use_case:"Speed up slow database queries", prompt:"This PostgreSQL query is running slowly: [paste your query]. It takes [X seconds] on a table with [X rows]. Analyze the query, identify why it is slow, suggest the right indexes to add, rewrite the query if needed, and show me how to use EXPLAIN ANALYZE to verify the improvement. Give before and after performance comparison.", tip:"Run EXPLAIN ANALYZE before and after adding indexes — always measure the actual improvement" },
+        { id:17, title:"Index Strategy Advisor", use_case:"Add the right indexes to your database", prompt:"My [PostgreSQL / MySQL] database has these tables: [describe tables and columns]. My most common query patterns are: [describe queries, e.g. search by email, filter by status and date range]. Design a complete indexing strategy. Include: which indexes to create, type of index (B-tree, GIN, partial), and which indexes to avoid because they hurt write performance.", tip:"Too many indexes slow down INSERT and UPDATE operations — only index what you query" },
+        { id:18, title:"Migration Planner", use_case:"Safely migrate your database in production", prompt:"I need to migrate my production PostgreSQL database: [describe change, e.g. add a new column to a 10 million row table / rename a column / split one table into two]. Write a safe migration plan that: avoids downtime, handles rollback if something fails, works with Django migrations, and includes verification steps to confirm success.", tip:"Always test migrations on a production-sized database copy before running on real production" },
+        { id:19, title:"MongoDB Schema Designer", use_case:"Design the right MongoDB document structure", prompt:"Design a MongoDB schema for [describe app, e.g. a social media platform with posts, comments, likes]. Compare embedding vs referencing for each relationship. Show the document structure for each collection, explain query patterns it optimizes for, indexes to create, and when to use MongoDB over PostgreSQL for this use case.", tip:"In MongoDB, design your schema based on how you query data, not how data relates" },
+        { id:20, title:"Database Connection Pooler", use_case:"Configure database connections for production scale", prompt:"Set up optimal database connection pooling for my Django app connecting to PostgreSQL. My app has [X concurrent users]. Configure: Django database settings, connection pool size calculation, pgBouncer setup if needed, handling connection timeouts, monitoring connection usage, and preventing connection exhaustion under load.", tip:"A good rule: pool size = (number of CPU cores x 2) + number of effective spindle drives" },
+        { id:21, title:"Backup & Recovery Planner", use_case:"Never lose your data", prompt:"Design a complete backup and disaster recovery strategy for my PostgreSQL database on AWS. Include: automated daily backups with pg_dump, point-in-time recovery setup with WAL archiving, backup to S3, restoration procedure with exact commands, RTO and RPO targets, and how to test that backups actually work.", tip:"A backup you have never tested restoring from is not a real backup" },
+        { id:22, title:"Full-text Search Builder", use_case:"Add powerful search to your app", prompt:"Add full-text search to my Django app with PostgreSQL. Users need to search [describe what they search, e.g. job listings by title, skills, and description]. Implement: PostgreSQL full-text search with tsvector and tsquery, Django search integration, ranking results by relevance, handling typos with similarity, and compare this to using Elasticsearch for my scale.", tip:"PostgreSQL full-text search handles most apps up to millions of rows before needing Elasticsearch" },
+        { id:23, title:"Database Security Hardener", use_case:"Lock down your database against attacks", prompt:"Audit and harden the security of my PostgreSQL database. Cover: creating least-privilege database users for the app, preventing SQL injection in raw queries, encrypting sensitive columns, row-level security policies, audit logging for sensitive operations, network access restrictions, and a security checklist I can run before going to production.", tip:"Your app should never connect to the database as the postgres superuser" },
+        { id:24, title:"Read Replica Setup", use_case:"Scale your database reads horizontally", prompt:"Set up PostgreSQL read replicas for my Django app that is experiencing high read load. Include: AWS RDS read replica configuration, Django database routing to send reads to replica and writes to primary, handling replication lag, monitoring lag in production, and when to use read replicas vs caching with Redis.", tip:"Add a small delay tolerance in your app — read replicas can be 100ms to 2 seconds behind" },
+        { id:25, title:"ORM Query Analyzer", use_case:"Fix N+1 queries and slow ORM code", prompt:"Analyze these Django ORM queries for performance issues: [paste your Django view or serializer code]. Find all N+1 query problems, missing select_related and prefetch_related, unnecessary queries, and opportunities to use values() or only() to reduce data fetched. Rewrite every problematic query and explain why the new version is faster.", tip:"Install django-debug-toolbar locally — it shows every SQL query your views execute" },
+        { id:26, title:"Data Seeder Generator", use_case:"Generate realistic test data for development", prompt:"Write a Django management command to seed my database with realistic test data for [describe your models]. Generate: [X] records per model, realistic field values using Faker library, proper relationships between models, idempotent seeding (safe to run multiple times), and a way to reset and re-seed quickly during development.", tip:"Seed data should reflect real-world data distributions — not just random values" }
+      ]
+    },
+    {
+      id: 3, title: "API Development", subtitle: "REST, GraphQL, DRF",
+      icon: "⚙️", color: "cat-3", accent: "#2563eb", light: "#93c5fd",
+      prompts: [
+        { id:27, title:"REST API Architect", use_case:"Design clean, consistent REST APIs", prompt:"Design a complete REST API for [describe feature, e.g. a multi-vendor e-commerce platform]. Include: all endpoints with HTTP methods and URLs following REST conventions, request and response JSON structure for each endpoint, HTTP status codes to return in each scenario, pagination strategy, versioning approach, and a Postman collection structure to test it.", tip:"Use nouns not verbs in URLs — /orders not /getOrders or /createOrder" },
+        { id:28, title:"DRF Serializer Expert", use_case:"Build powerful Django REST Framework serializers", prompt:"Build Django REST Framework serializers for [describe your models and relationships]. Include: nested serializers for related models, custom validation with validate_ methods, create() and update() for nested writes, SerializerMethodField for computed fields, handling file uploads, and a write serializer separate from read serializer where the response shape differs from input.", tip:"Always use separate serializers for read and write operations — they rarely need the same fields" },
+        { id:29, title:"API Authentication Builder", use_case:"Secure your API endpoints properly", prompt:"Implement complete API authentication for my Django REST Framework API. Include: JWT with access and refresh tokens using djangorestframework-simplejwt, custom token claims (add user role to token), token blacklisting on logout, API key authentication for third-party integrations, rate limiting per user, and permission classes for role-based access control.", tip:"Keep access tokens short-lived (15 minutes) and refresh tokens longer (7 days)" },
+        { id:30, title:"GraphQL API Builder", use_case:"Build a flexible GraphQL API", prompt:"Build a GraphQL API for [describe your app] using Strawberry (Python) with Django. Include: types for all main models, queries with filtering and pagination, mutations for CRUD operations, subscriptions for real-time updates, authentication integration, N+1 query prevention with DataLoader, and compare the GraphQL approach to REST for this specific use case.", tip:"Use GraphQL when your clients (mobile and web) need different data shapes from the same endpoint" },
+        { id:31, title:"API Rate Limiter", use_case:"Protect your API from abuse", prompt:"Implement comprehensive rate limiting for my Django REST Framework API. Include: different rate limits per endpoint (e.g. 100/hour for general, 5/hour for login attempts), rate limiting by user and by IP, custom throttle classes, returning proper 429 response with Retry-After header, Redis-based rate limiting for distributed systems, and how to whitelist trusted clients.", tip:"Always set stricter limits on authentication endpoints to prevent brute force attacks" },
+        { id:32, title:"API Documentation Generator", use_case:"Generate beautiful, accurate API docs", prompt:"Set up automatic API documentation for my Django REST Framework API using drf-spectacular (OpenAPI 3.0). Include: configuring schema generation, adding descriptions and examples to all endpoints, documenting request and response schemas, authentication documentation, generating Swagger UI and ReDoc pages, and customizing the schema for better developer experience.", tip:"Good API documentation reduces support questions by 80% — invest time in it" },
+        { id:33, title:"API Versioning Strategist", use_case:"Version your API without breaking clients", prompt:"Design an API versioning strategy for my Django REST Framework API that currently has [X] clients using it. Compare URL versioning (/api/v1/), header versioning, and parameter versioning. Implement the best approach, show how to maintain multiple versions simultaneously, deprecation strategy with proper warning headers, and a sunset policy for old versions.", tip:"URL versioning is most visible and easiest to test — use it unless you have a strong reason not to" },
+        { id:34, title:"Webhook System Builder", use_case:"Build and receive webhooks reliably", prompt:"Build a webhook system for my Django app that: sends webhooks to customer URLs when events happen (e.g. order created, payment received), retries failed webhooks with exponential backoff, signs payloads with HMAC for security, provides a webhook dashboard for customers to see delivery logs, and also receives and processes webhooks from [Razorpay / Stripe / other service].", tip:"Always process incoming webhooks asynchronously with Celery — never block the response" },
+        { id:35, title:"API Caching Layer", use_case:"Cache API responses to handle high traffic", prompt:"Implement a Redis caching strategy for my Django REST Framework API. My most frequently hit endpoints are: [list endpoints with estimated hits per minute]. For each endpoint design: cache key strategy, TTL values, cache invalidation triggers, handling cache stampede, per-user vs shared cache, and monitoring cache hit rate. Show the complete implementation.", tip:"Cache invalidation is the hardest problem — design your invalidation strategy before your caching strategy" },
+        { id:36, title:"API Error Standardizer", use_case:"Return consistent errors from every endpoint", prompt:"Design and implement a standardized error response format for my Django REST Framework API. Every error should return a consistent JSON structure with: error code, human-readable message, field-level validation errors, request ID for debugging, documentation link. Create a custom exception handler, map all Django and DRF exceptions to this format, and show the client-side handling in Next.js.", tip:"Include a unique error code in every response — it makes debugging in production 10x faster" },
+        { id:37, title:"Async API Task Handler", use_case:"Handle long-running tasks without timeout errors", prompt:"My API endpoint [describe endpoint, e.g. sending bulk emails / processing CSV files / generating reports] takes too long and times out. Implement an async task pattern using Celery and Redis. Include: task creation endpoint, status polling endpoint, webhook callback when done, task progress updates, error handling and retry logic, and a simple frontend implementation in Next.js.", tip:"Any API task over 5 seconds should be async — users abandon requests that take longer" },
+        { id:38, title:"Third-party API Integrator", use_case:"Integrate external APIs cleanly", prompt:"Integrate [third-party API, e.g. Razorpay payment gateway / Twilio SMS / SendGrid email] into my Django app. Build a clean service layer that: abstracts the third-party SDK, handles all error cases gracefully, logs API calls for debugging, implements retry with exponential backoff, stores API responses for audit, and makes it easy to swap providers in future.", tip:"Always wrap third-party APIs in your own service class — never call SDKs directly from views" }
+      ]
+    },
+    {
+      id: 4, title: "Cloud & DevOps", subtitle: "AWS, Docker, CI/CD",
+      icon: "☁️", color: "cat-4", accent: "#ea580c", light: "#fdba74",
+      prompts: [
+        { id:39, title:"AWS Architecture Designer", use_case:"Plan your cloud infrastructure from scratch", prompt:"Design a production AWS architecture for my [describe app, e.g. SaaS platform with 10,000 users]. Include: which services to use (EC2 vs ECS vs Lambda, RDS vs Aurora, CloudFront, S3, etc.) with justification for each choice, estimated monthly cost, security groups and VPC design, auto-scaling configuration, and a diagram description showing how services connect.", tip:"Start with the simplest architecture that works — you can always scale later" },
+        { id:40, title:"Docker Setup Expert", use_case:"Containerize your app perfectly", prompt:"Create a complete Docker setup for my Next.js + Django + PostgreSQL + Redis application. Include: optimized Dockerfile for each service (multi-stage builds for smaller images), docker-compose.yml for local development, docker-compose.prod.yml for production differences, environment variable management, volume mounts for database persistence, health checks, and a startup script.", tip:"Use multi-stage Docker builds — they can reduce image size from 1GB to under 100MB" },
+        { id:41, title:"CI/CD Pipeline Builder", use_case:"Automate your deployments with GitHub Actions", prompt:"Build a complete CI/CD pipeline using GitHub Actions for my Next.js + Django app deploying to AWS. Include: on push to main, run tests (Django pytest + React Jest), build Docker images, push to ECR, run database migrations, deploy to EC2/ECS with zero downtime, run smoke tests after deploy, and rollback automatically if smoke tests fail.", tip:"Never deploy without running tests first — a broken deploy at 2AM is worse than a slow release" },
+        { id:42, title:"Environment Config Manager", use_case:"Manage secrets and config across environments", prompt:"Design a secure environment configuration system for my Django + Next.js app across development, staging, and production environments. Include: using AWS Secrets Manager or Parameter Store for production secrets, local .env files for development, Django settings split by environment, Next.js environment variables (public vs private), and a checklist to prevent secrets from being committed to Git.", tip:"Rotate your secrets every 90 days — set a calendar reminder because you will forget" },
+        { id:43, title:"AWS EC2 Deployment Guide", use_case:"Deploy Django to EC2 the right way", prompt:"Write a complete step-by-step deployment guide for deploying my Django app to an AWS EC2 instance. Include: EC2 instance selection and setup, installing Python, Gunicorn, Nginx configuration as reverse proxy, SSL with Let's Encrypt, static files on S3, environment variables, systemd service for auto-restart, basic security hardening, and how to deploy updates with zero downtime.", tip:"Use t3.micro for under 1000 daily users — upgrade to t3.small when CPU consistently exceeds 70%" },
+        { id:44, title:"Monitoring Stack Builder", use_case:"Know when your app breaks before users do", prompt:"Set up a complete monitoring and alerting stack for my Django + Next.js app on AWS. Include: application error tracking with Sentry, server metrics with CloudWatch, uptime monitoring, custom business metrics (signups per day, API error rate), alert thresholds and who to notify, a dashboard to see app health at a glance, and log aggregation for debugging production issues.", tip:"Set up monitoring before launch — you want to know about problems before your users do" },
+        { id:45, title:"Auto Scaling Configurator", use_case:"Handle traffic spikes without over-spending", prompt:"Configure auto-scaling for my Django app on AWS ECS to handle traffic that varies from [X] to [Y] requests per minute throughout the day. Include: ECS service auto-scaling policy, target tracking for CPU and memory, scale-out and scale-in cooldown periods, minimum and maximum task counts, Application Load Balancer health check configuration, and how to test that scaling works correctly.", tip:"Set your scale-in cooldown higher than scale-out — it is cheaper to keep servers than to constantly spin up and down" },
+        { id:46, title:"Database on AWS Setup", use_case:"Set up RDS for production use", prompt:"Set up AWS RDS PostgreSQL for my production Django app. Include: instance size selection for [expected load], Multi-AZ deployment for high availability, automated backups configuration, parameter group tuning for Django workloads, security group to allow only my EC2 instances, connection via RDS Proxy for connection pooling, and cost optimization tips to avoid surprise AWS bills.", tip:"Enable Multi-AZ from day one — failing over to a replica is faster than restoring from backup" },
+        { id:47, title:"CDN & Static Assets Setup", use_case:"Serve your app fast worldwide", prompt:"Set up CloudFront CDN with S3 for my Next.js + Django app. Include: S3 bucket configuration for Next.js static assets, Django static and media files on S3 with django-storages, CloudFront distribution settings, cache policies for different file types, invalidation strategy on deployment, custom domain with SSL, and CORS configuration for API calls.", tip:"Set long cache TTLs for hashed assets (1 year) and short TTLs for HTML files (5 minutes)" },
+        { id:48, title:"Celery Task Queue Setup", use_case:"Run background jobs reliably", prompt:"Set up Celery with Redis for my Django app on AWS. Include: Celery configuration in Django settings, task definition best practices, task retry logic with exponential backoff, beat scheduler for periodic tasks (e.g. daily reports, cleanup jobs), monitoring with Flower, deploying Celery workers as separate ECS tasks, and handling worker crashes gracefully.", tip:"Always set task time limits — a hung task without a timeout will block your worker forever" },
+        { id:49, title:"Zero Downtime Deployment", use_case:"Deploy without your users noticing", prompt:"Implement zero downtime deployments for my Django app on AWS. Handle the hardest parts: running database migrations safely before code deployment, backwards-compatible migrations strategy, blue-green deployment with Application Load Balancer, draining connections from old tasks before terminating, rolling back within 5 minutes if something goes wrong, and testing the entire process in staging first.", tip:"Always make your migrations backwards compatible — new code must work with old database schema during rollout" },
+        { id:50, title:"Cost Optimizer", use_case:"Cut your AWS bill without cutting performance", prompt:"Analyze and optimize my AWS costs for a Django + Next.js app. My current monthly bill is [$X] broken down as [list services and costs]. Identify: over-provisioned resources, better instance types (Graviton for 20% savings), Reserved Instance opportunities, S3 storage class optimization, data transfer cost reduction, unused resources to delete, and give me a priority-ordered action list with estimated savings for each.", tip:"Enable AWS Cost Explorer and set a billing alert — you will catch runaway costs within hours not months" }
+      ]
+    }
+  ]
+};
+
+let activeFilter = 'all';
+let searchTerm = '';
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightText(text, term) {
+  const safe = escapeHtml(text);
+  if (!term) return safe;
+  const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return safe.replace(regex, '<mark class="highlight">$1</mark>');
+}
+
+function formatPrompt(text, term) {
+  const escaped = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const bracketed = escaped.replace(/\[([^\]]+)\]/g, '<span class="bracket">[$1]</span>');
+  if (!term) return bracketed;
+  const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return bracketed.replace(regex, '<mark class="highlight">$1</mark>');
+}
+
+function copyPrompt(id, btn) {
+  const all = DATA.categories.flatMap(c => c.prompts);
+  const p = all.find(x => x.id === id);
+  if (!p) return;
+  navigator.clipboard.writeText(p.prompt).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function render() {
+  const container = document.getElementById('promptsContainer');
+  const noResults = document.getElementById('noResults');
+  const term = searchTerm.toLowerCase();
+  container.innerHTML = '';
+  let totalVisible = 0;
+
+  DATA.categories.forEach(cat => {
+    const filtered = cat.prompts.filter(p => {
+      const matchCat = activeFilter === 'all' || String(cat.id) === activeFilter;
+      const matchSearch = !term ||
+        p.title.toLowerCase().includes(term) ||
+        p.use_case.toLowerCase().includes(term) ||
+        p.prompt.toLowerCase().includes(term) ||
+        p.tip.toLowerCase().includes(term);
+      return matchCat && matchSearch;
+    });
+
+    if (!filtered.length) return;
+    totalVisible += filtered.length;
+
+    const section = document.createElement('div');
+    section.style.marginBottom = '48px';
+
+    section.innerHTML = `
+      <div class="section-header ${cat.color}">
+        <div class="section-icon" style="background:${cat.accent}22;color:${cat.light}">${cat.icon}</div>
+        <div class="section-info">
+          <h2 style="color:${cat.light}">${cat.title}</h2>
+          <p>${cat.subtitle}</p>
+        </div>
+        <div class="section-tag">${filtered.length} prompt${filtered.length>1?'s':''}</div>
+      </div>
+      <div class="prompt-grid" id="grid-${cat.id}"></div>
+    `;
+    container.appendChild(section);
+
+    const grid = section.querySelector(`#grid-${cat.id}`);
+    filtered.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = `prompt-card ${cat.color}`;
+      card.style.animationDelay = `${i * 0.04}s`;
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-num">#${String(p.id).padStart(2,'0')}</div>
+          <div class="card-meta">
+            <div class="card-title">${highlightText(p.title, term)}</div>
+            <div class="card-usecase">${highlightText(p.use_case, term)}</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(${p.id}, this)">Copy</button>
+        </div>
+        <div class="card-prompt">${formatPrompt(p.prompt, term)}</div>
+        <div class="card-tip"><span class="tip-icon">💡</span><span>${highlightText(p.tip, term)}</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  document.getElementById('searchCount').textContent = `${totalVisible} / 50`;
+  noResults.classList.toggle('show', totalVisible === 0);
+}
+
+function filterCat(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  render();
+  window.scrollTo({ top: 400, behavior: 'smooth' });
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.trim();
+  render();
+});
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  var st = document.getElementById('scrollTop');
+  if (st) st.classList.toggle('show', window.scrollY > 400);
+});
+
+function init() {
+  try {
+    render();
+  } catch (e) {
+    console.error('Render error:', e);
+    document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif;"><h1>Error loading page</h1><p>' + escapeHtml(e.message) + '</p><pre>' + escapeHtml(e.stack) + '</pre></div>';
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
